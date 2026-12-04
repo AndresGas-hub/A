@@ -1,5 +1,5 @@
 import sqlite3
-
+from ui.app_events import app_events
 from PySide6.QtCore import QDate, Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -334,6 +334,9 @@ class ToolDialog(QDialog):
             )
             return False
         self.tool_saved.emit()
+        app_events.tools_changed.emit()
+        app_events.dashboard_changed.emit()
+
         return True
 
     def save_and_close(self) -> None:
