@@ -1,5 +1,5 @@
 from datetime import datetime
-
+from ui.app_events import app_events
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QFrame,
@@ -21,6 +21,9 @@ class HistoryPage(QWidget):
 
         self.setObjectName("historyPage")
         self.setup_ui()
+        app_events.history_changed.connect(
+            self.load_history
+        )
 
     def setup_ui(self) -> None:
         main_layout = QVBoxLayout(self)
