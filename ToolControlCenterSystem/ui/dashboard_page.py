@@ -1,5 +1,5 @@
 from datetime import datetime
-
+from ui.app_events import app_events
 from PySide6.QtCore import QDate, Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
@@ -83,10 +83,14 @@ class DashboardPage(QWidget):
         super().__init__()
 
         self.setObjectName("dashboardPage")
-
-        self.metric_cards: dict[str, MetricCard] = {}
+        self.metric_cards = {}
 
         self.setup_ui()
+
+        app_events.dashboard_changed.connect(
+            self.load_data
+        )
+
         self.load_data()
 
     def setup_ui(self) -> None:
