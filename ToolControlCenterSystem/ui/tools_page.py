@@ -1,5 +1,5 @@
 from datetime import datetime
-
+from ui.app_events import app_events
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
@@ -108,6 +108,10 @@ class ToolsPage(QWidget):
         self.setObjectName("toolsPage")
 
         self.setup_ui()
+
+        app_events.tools_changed.connect(
+            self.load_tools
+        )
 
 
     def setup_ui(self) -> None:
@@ -442,5 +446,5 @@ class ToolsPage(QWidget):
             tool=tool,
         )
 
-        if dialog.exec():
-            self.load_tools()
+        dialog.tool_saved.connect(self.load_tools)
+        dialog.exec()
