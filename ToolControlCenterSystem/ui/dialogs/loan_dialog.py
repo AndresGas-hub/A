@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import datetime
-
+from PySide6.QtWidgets import QSizePolicy
+from ui.app_events import app_events
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
@@ -81,6 +82,7 @@ class LoanDialog(QDialog):
         serial_layout.addWidget(self.search_button)
 
         self.tool_information = QFrame()
+        self.tool_information.setFixedHeight(125)
         self.tool_information.setObjectName(
             "loanInformationCard"
         )
@@ -95,11 +97,17 @@ class LoanDialog(QDialog):
             18,
             16,
         )
-        information_layout.setSpacing(8)
+        information_layout.setSpacing(4)
 
         self.tool_name_label = QLabel()
         self.tool_name_label.setObjectName(
             "loanInformationTitle"
+        )
+        self.tool_name_label.setWordWrap(False)
+
+        self.tool_name_label.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Fixed,
         )
 
         self.tool_serial_label = QLabel()
@@ -314,6 +322,7 @@ class LoanDialog(QDialog):
         self.tool_name_label.setText(
             tool["name"]
         )
+        self.tool_name_label.adjustSize()
         self.tool_serial_label.setText(
             f"Número de serie: "
             f"{tool['serial_number']}"
@@ -438,6 +447,10 @@ class LoanDialog(QDialog):
                     loan_id=self.current_loan["id"],
                     observations=observations,
                 )
+                app_events.tools_changed.emit()
+                app_events.loans_changed.emit()
+                app_events.history_changed.emit()
+                app_events.dashboard_changed.emit()
 
                 QMessageBox.information(
                     self,
@@ -466,6 +479,9 @@ class LoanDialog(QDialog):
                     employee_number=employee_number,
                     observations=observations,
                 )
+                app_events.tools_changed.emit()
+                app_events.loans_changed.emit()
+                app_events.dashboard_changed.emit()
 
                 QMessageBox.information(
                     self,
